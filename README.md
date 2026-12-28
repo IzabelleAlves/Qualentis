@@ -2,10 +2,6 @@
 
 **Um assistente de QA que lê a história no Jira, ajuda a escrever os testes e publica no Xray somente o que você aprovar.**
 
-Você conversa com ele em português, no chat do Cursor ou do VS Code:
-
-> Gere os testes da PROJ-123.
-
 ## Por que ele existe
 
 Escrever testes manuais a partir de uma história costuma envolver muito trabalho repetitivo: abrir o Jira, copiar critérios, procurar histórias e bugs relacionados, montar os passos e cadastrar tudo no Xray, caso por caso. Nesse caminho, é fácil deixar passar uma regra mal explicada ou recriar um teste que já existia.
@@ -84,7 +80,7 @@ Vale separar o que o sistema impede do que depende da inteligência artificial e
 
 - um computador com Windows, para usar o instalador;
 - Cursor, ou VS Code com GitHub Copilot, com o chat em modo Agent;
-- Jira Cloud e, para publicar, Xray Cloud (as versões em servidor próprio não são atendidas);
+- Jira Cloud e, para publicar, Xray Cloud;
 - o endereço do seu Jira, seu e-mail e um [token de API da Atlassian](https://id.atlassian.com/manage-profile/security/api-tokens);
 - o Client ID e o Client Secret do Xray, somente se for publicar testes.
 

@@ -21,7 +21,7 @@ O Qualentis é um servidor MCP local em Node.js. Ele **não inclui um modelo de 
 
 ## Instalação
 
-**Recomendada, no Windows:** abra `Instalar Qualentis.cmd`. Ele instala em `%LOCALAPPDATA%\AssistenteDeQA` e baixa o Node.js 22 se for preciso.
+**Recomendada, no Windows:** abra `Instalar Qualentis.cmd`. 
 
 **Manual, para desenvolvimento:** exige Node.js 22 ou superior.
 
@@ -49,8 +49,6 @@ Reinicie o servidor MCP depois de alterar o `.env`.
 | `XRAY_LINK_TYPE_ID` | Para publicar | ID do vínculo de cobertura |
 | `XRAY_TEST_RELATION` | Para publicar | `outward` ou `inward`, visto do teste |
 | `XRAY_TEST_RELATION_LABEL` | Para publicar | Texto dessa relação, como `tests` |
-| `JIRA_SITE_URLS` | Se houver outros sites | Endereços separados por vírgula |
-| `JIRA_ACCEPTANCE_FIELD` | Se os critérios têm campo próprio | `customfield_...` |
 | `JIRA_CLOUD_ID` | Se o token exigir o gateway Atlassian | Cloud ID; deixe vazio com vários sites |
 | `XRAY_BASE_URL` | Se usar uma região específica | Endereço da região |
 | `XRAY_EXTRA_FIELDS_JSON` | Se o Jira exigir outros campos | Objeto JSON |
@@ -59,6 +57,7 @@ Para descobrir o ID do vínculo:
 
 ```powershell
 node scripts/xray-review.js links
+//procure pelo nome 'Test'/'Teste'
 ```
 
 ## Publicação
@@ -75,25 +74,6 @@ Cada caso do rascunho tem um destino:
 - Um dataset diferente que já exista no teste nunca é sobrescrito.
 - Veja um [rascunho com dataset](../examples/xray-dataset.json).
 
-## Recuperar uma publicação
-
-Peça ao agente para **retomar o mesmo rascunho**. Criar outro pode duplicar testes.
-
-| Estado | O que fazer |
-| --- | --- |
-| `pending` | Ainda não foi enviado. Publique normalmente |
-| `created` | O teste existe, mas falta o vínculo ou o dataset. Retome |
-| `linked` | Concluído |
-| `creating` / `uncertain` | Criação incerta. Procure o teste no Jira e reconcilie |
-| `updating` / `update_uncertain` | Adição de passos incerta. Confira no Xray e reconcilie |
-
-```powershell
-node scripts/xray-review.js show ID_DO_RASCUNHO
-node scripts/xray-review.js reconcile ID_DO_RASCUNHO CT-01 PROJ-456
-```
-
-Os rascunhos ficam em `outputs/xray-drafts/`. Não os edite à mão.
-
 ## Limites
 
 | Item | Limite |
@@ -106,20 +86,3 @@ Os rascunhos ficam em `outputs/xray-drafts/`. Não os edite à mão.
 - Atende somente Jira Cloud e Xray Cloud.
 - Não lê comentários nem anexos sem a conexão extra da Atlassian.
 - Dataset e reaproveitamento foram validados com APIs simuladas. Confira o resultado no Xray no primeiro uso.
-
-## Desenvolvimento
-
-```powershell
-npm.cmd test
-```
-
-Os testes usam serviços simulados e não acessam o Jira nem o Xray.
-
-| Pasta | Conteúdo |
-| --- | --- |
-| `src/` | Servidor, integrações e publicação |
-| `prompts/` | Instruções enviadas ao agente |
-| `scripts/` | Instalação, configuração e recuperação |
-| `test/` | Testes automatizados |
-| `examples/` | Exemplos fictícios |
-| `docs/diagramas/` | Imagens e seus arquivos de origem (`.mmd`) |
