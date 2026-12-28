@@ -1,0 +1,18 @@
+flowchart LR
+    A["Salva um<br/>rascunho"] --> B{"Você<br/>confirma?"}
+    B -->|"Sim"| C["Publica no Xray e<br/>vincula à história"]
+    B -->|"Não"| D["Nada é<br/>publicado"]
+    C --> E{"Resultado<br/>conferido?"}
+    E -->|"Sim"| F["Informa a chave<br/>de cada teste"]
+    E -->|"Não"| G["Para e registra<br/>a pendência"]
+
+    classDef produto fill:#dbeafe,stroke:#1d4ed8,color:#1a202c,stroke-width:2px
+    classDef pessoa fill:#fff3d6,stroke:#b7791f,color:#1a202c,stroke-width:2px
+    classDef decisao fill:#f3e8ff,stroke:#7e22ce,color:#1a202c,stroke-width:2px
+    classDef parada fill:#fee2e2,stroke:#b91c1c,color:#1a202c,stroke-width:2px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#1a202c,stroke-width:2px
+    class A,C produto
+    class B pessoa
+    class E decisao
+    class D,G parada
+    class F ok
