@@ -6,10 +6,10 @@ import { draftSchema } from "./publication-draft.js";
 import { workflowInstructions } from "./workflow.js";
 import { publishWithConfirmation } from "./publication-confirmation.js";
 
-// Monta o servidor MCP do Assistente de QA e registra as tools de leitura e publicação.
+// Monta o servidor MCP do Qualentis e registra as tools de leitura e publicação.
 export function createMcpServer(getClient, publication) {
   const server = new McpServer(
-    { name: "QA-Assistent", version: "0.1.0" },
+    { name: "Qualentis", version: "0.1.0" },
     { instructions: workflowInstructions },
   );
   const keySchema = z.string().regex(/^[A-Z][A-Z0-9_]*-\d+$/);

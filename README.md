@@ -1,4 +1,4 @@
-# Assistente de QA
+# Qualentis
 
 Assistente para analisar histórias do **Jira Cloud**, gerar testes manuais e publicar os casos aprovados no **Xray Cloud**, pelo chat de um agente na IDE. O QA informa a história; as ferramentas recuperam os requisitos sem copiar e colar descrições.
 
@@ -29,7 +29,7 @@ QA no chat do VS Code / Cursor / cliente MCP compatível
                          |
                  Agente e modelo da IDE
                     /             \
-     QA-Assistent          atlassian-context (opcional)
+     Qualentis             atlassian-context (opcional)
        MCP local stdio           MCP oficial remoto + OAuth
           |       |                        |
      Jira REST   Xray API           Contexto Atlassian / Graph
@@ -56,8 +56,8 @@ Pré-requisitos: **Node.js 22 ou superior**, npm, acesso ao Jira Cloud e um agen
 Se o projeto estiver em um repositório, use sua URL real:
 
 ```powershell
-git clone URL_DO_REPOSITORIO assistente-de-qa
-cd assistente-de-qa
+git clone URL_DO_REPOSITORIO qualentis
+cd qualentis
 npm.cmd ci --ignore-scripts
 npm.cmd test
 ```
@@ -101,9 +101,9 @@ Confira o acesso com uma história no chat da IDE, pela tool `get_issue`. O `.en
 
 ## Instalar numa pasta fixa
 
-O script copia `src`, `prompts`, `package.json` e `package-lock.json` para `%LOCALAPPDATA%\AssistenteDeQA`, instala as dependências ali, grava o `.env` com os parâmetros e registra esse `src/server.js` no editor. O `.env` do repositório não é copiado. Uma entrada `QA-Assistent` já existente passa a apontar para a pasta instalada; os outros servidores permanecem.
+O script copia `src`, `prompts`, `package.json` e `package-lock.json` para `%LOCALAPPDATA%\AssistenteDeQA`, instala as dependências ali, grava o `.env` com os parâmetros e registra esse `src/server.js` no editor. O `.env` do repositório não é copiado. Uma entrada `Qualentis` já existente passa a apontar para a pasta instalada; os outros servidores permanecem.
 
-Quem recebe a pasta dá dois cliques em `Instalar Assistente de QA.cmd`. O arquivo abre a janela sem usar o terminal. A janela pede os mesmos dados em etapas e chama o script. Ela não consulta o Jira. Se a máquina já tem Node.js 22 ou superior, esse executável é registrado no editor. Se não tem, a janela baixa o Node.js 22 oficial para `%LOCALAPPDATA%\AssistenteDeQA\node`, confere o hash publicado e registra esse `node.exe`.
+Quem recebe a pasta dá dois cliques em `Instalar Qualentis.cmd`. O arquivo abre a janela sem usar o terminal. A janela pede os mesmos dados em etapas e chama o script. Ela não consulta o Jira. Se a máquina já tem Node.js 22 ou superior, esse executável é registrado no editor. Se não tem, a janela baixa o Node.js 22 oficial para `%LOCALAPPDATA%\AssistenteDeQA\node`, confere o hash publicado e registra esse `node.exe`.
 
 O mesmo arquivo pode ser aberto pelo terminal:
 
@@ -121,7 +121,7 @@ Antes de copiar e de registrar o editor, o script consulta o Jira com esses dado
 
 `--xray-write false` instala só a consulta, sem credencial do Xray. `--editor cursor`, `--editor vscode` ou `--editor both` (padrão) escolhe onde registrar. `--target` troca a pasta. Os campos opcionais usam os mesmos padrões do `.env.example`.
 
-Dois cliques em `Atualizar Assistente de QA.cmd` substituem o programa instalado e preservam o `.env`. Dois cliques em `Desinstalar Assistente de QA.cmd` pedem confirmação, apagam a pasta instalada e removem só a entrada `QA-Assistent` do Cursor e do VS Code.
+Dois cliques em `Atualizar Qualentis.cmd` substituem o programa instalado e preservam o `.env`. Dois cliques em `Desinstalar Qualentis.cmd` pedem confirmação, apagam a pasta instalada e removem só a entrada `Qualentis` do Cursor e do VS Code.
 
 ## Conectar à IDE
 
@@ -135,13 +135,13 @@ node scripts/configure-vscode.js
 node scripts/configure-cursor.js
 ```
 
-Os scripts registram o QA-Assistent na configuração do usuário, com caminhos absolutos de Node e do servidor. No Cursor o arquivo é `%USERPROFILE%\.cursor\mcp.json`. No VS Code é `%APPDATA%\Code\User\mcp.json`. Outros servidores e uma entrada `QA-Assistent` já existente são preservados. O script não corrige caminhos antigos. Para gravar só nesta pasta, use `--project` (`.cursor/mcp.json` ou `.vscode/mcp.json`).
+Os scripts registram o Qualentis na configuração do usuário, com caminhos absolutos de Node e do servidor. No Cursor o arquivo é `%USERPROFILE%\.cursor\mcp.json`. No VS Code é `%APPDATA%\Code\User\mcp.json`. Outros servidores e uma entrada `Qualentis` já existente são preservados. O script não corrige caminhos antigos. Para gravar só nesta pasta, use `--project` (`.cursor/mcp.json` ou `.vscode/mcp.json`).
 
-**VS Code:** entre no Copilot Chat em modo Agent. Na paleta `Ctrl+Shift+P`, abra `MCP: List Servers`, selecione `QA-Assistent` e inicie. Aceite a confiança no servidor se solicitado. A pasta aberta pode ser qualquer uma.
+**VS Code:** entre no Copilot Chat em modo Agent. Na paleta `Ctrl+Shift+P`, abra `MCP: List Servers`, selecione `Qualentis` e inicie. Aceite a confiança no servidor se solicitado. A pasta aberta pode ser qualquer uma.
 
-**Cursor:** habilite `QA-Assistent` nas configurações MCP. Use o chat em modo Agent. A pasta aberta pode ser qualquer uma. Os nomes dos menus podem variar por versão.
+**Cursor:** habilite `Qualentis` nas configurações MCP. Use o chat em modo Agent. A pasta aberta pode ser qualquer uma. Os nomes dos menus podem variar por versão.
 
-Para outro cliente MCP, configure transporte **stdio**, executável Node local e argumento com o caminho absoluto de `src/server.js`. O identificador técnico é `QA-Assistent`; o nome do produto é **Assistente de QA**.
+Para outro cliente MCP, configure transporte **stdio**, executável Node local e argumento com o caminho absoluto de `src/server.js`. O identificador técnico e o nome do produto são `Qualentis`. Uma entrada registrada com o nome antigo, `QA-Assistent`, é renomeada quando os scripts de configuração, instalação ou atualização são executados.
 
 No chat, teste:
 
@@ -392,7 +392,7 @@ Reinicie os servidores MCP após a atualização. Se mover a pasta ou trocar o e
 | HTTP 401 / 403 / 404                                                     | Credenciais, expiração, gateway, permissões e chave; 404 pode significar recurso inacessível.                                                                                                                            |
 | HTTP 429                                                                 | Aguarde; não há retentativa automática para o limite.                                                                                                                                                                    |
 | Escrita desativada                                                       | Confira `XRAY_WRITE_ENABLED=true` e reinicie o MCP.                                                                                                                                                                      |
-| Agente diz que dataset não é suportado                                   | Atualize o projeto e reinicie `QA-Assistent` para carregar as instruções atuais.                                                                                                                                         |
+| Agente diz que dataset não é suportado                                   | Atualize o projeto e reinicie `Qualentis` para carregar as instruções atuais.                                                                                                                                         |
 | Dataset não confirmado                                                   | Consulte o resultado e o Xray; retome o mesmo rascunho, sem criar outro.                                                                                                                                                 |
 | Teamwork Graph indisponível                                              | Confira login de `atlassian-context`, ferramentas, permissões e créditos da organização.                                                                                                                                 |
 | Limite do agente atingido                                                | A cota do modelo na IDE é independente do servidor MCP.                                                                                                                                                                  |

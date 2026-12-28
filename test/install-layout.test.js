@@ -118,7 +118,7 @@ test("publicação desligada aceita Xray vazio", () => {
   assert.equal(env.XRAY_WRITE_ENABLED, "false");
 });
 
-test("a cópia leva o servidor e o prompt, e o registro troca só o QA-Assistent", async () => {
+test("a cópia leva o servidor e o prompt, e o registro troca só o Qualentis", async () => {
   const source = await mkdtemp(path.join(tmpdir(), "qa-src-"));
   const target = await mkdtemp(path.join(tmpdir(), "qa-dst-"));
   await mkdir(path.join(source, "src"), { recursive: true });
@@ -155,7 +155,7 @@ test("a cópia leva o servidor e o prompt, e o registro troca só o QA-Assistent
     { replace: true },
   );
   const saved = JSON.parse(await readFile(file, "utf8"));
-  assert.deepEqual(saved.mcpServers["QA-Assistent"].args, [
+  assert.deepEqual(saved.mcpServers["Qualentis"].args, [
     "instalado/src/server.js",
   ]);
   assert.equal(saved.mcpServers.outro.command, "outro");
