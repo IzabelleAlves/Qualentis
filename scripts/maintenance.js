@@ -1,7 +1,7 @@
 // Atualiza os arquivos instalados sem trocar o .env e remove a instalação do editor.
 import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { cursorUserConfigPath, deleteServer, readJson, serverDefinition, vscodeUserConfigPath, writeServer, SERVER_NAME } from "./mcp-config.js";
+import { cursorUserConfigPath, deleteServer, readJson, serverDefinition, vscodeUserConfigPath, writeServer, LEGACY_SERVER_NAME, SERVER_NAME } from "./mcp-config.js";
 import { installDirectory } from "./install-layout.js";
 import { copyRuntime } from "./install.js";
 
@@ -40,7 +40,8 @@ export async function updateInstallation({
   const present = [];
   for (const item of configs) {
     const current = await readJson(item.file);
-    if (current[item.field]?.[SERVER_NAME]) present.push(item);
+    const servers = current[item.field];
+    if (servers?.[SERVER_NAME] || servers?.[LEGACY_SERVER_NAME]) present.push(item);
   }
   const selected = present.length ? present : configs;
   const files = [];

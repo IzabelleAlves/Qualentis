@@ -1,0 +1,18 @@
+flowchart LR
+    QA(["QA"])
+    CHAT["Chat do Cursor<br/>ou VS Code"]
+    Q["<b>Qualentis</b>"]
+    JIRA[("Jira<br/>histórias")]
+    XRAY[("Xray<br/>testes")]
+
+    QA <-->|"pede e aprova"| CHAT
+    CHAT <-->|"aciona"| Q
+    Q <-->|"lê e vincula"| JIRA
+    Q <-->|"consulta e publica"| XRAY
+
+    classDef pessoa fill:#fff3d6,stroke:#b7791f,color:#1a202c,stroke-width:2px
+    classDef produto fill:#1d4ed8,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef externo fill:#f1f5f9,stroke:#64748b,color:#1a202c,stroke-width:2px
+    class QA pessoa
+    class Q produto
+    class CHAT,JIRA,XRAY externo

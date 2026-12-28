@@ -9,11 +9,11 @@ import {
   updateInstallation,
 } from "../scripts/maintenance.js";
 
-test("remove só o QA-Assistent", () => {
+test("remove só o Qualentis", () => {
   const result = removeServer(
     {
       mcpServers: {
-        "QA-Assistent": { command: "node" },
+        "Qualentis": { command: "node" },
         outro: { command: "outro" },
       },
     },
@@ -21,7 +21,7 @@ test("remove só o QA-Assistent", () => {
   );
   assert.equal(result.removed, true);
   assert.equal(result.config.mcpServers.outro.command, "outro");
-  assert.equal(result.config.mcpServers["QA-Assistent"], undefined);
+  assert.equal(result.config.mcpServers["Qualentis"], undefined);
 });
 
 test("atualização troca o servidor e preserva o .env", async () => {
@@ -39,7 +39,7 @@ test("atualização troca o servidor e preserva o .env", async () => {
     cursor,
     JSON.stringify({
       mcpServers: {
-        "QA-Assistent": { command: "antigo" },
+        "Qualentis": { command: "antigo" },
         outro: { command: "outro" },
       },
     }),
@@ -59,7 +59,7 @@ test("atualização troca o servidor e preserva o .env", async () => {
   assert.equal(await readFile(path.join(target, "src", "server.js"), "utf8"), "novo\n");
   const saved = JSON.parse(await readFile(cursor, "utf8"));
   assert.equal(saved.mcpServers.outro.command, "outro");
-  assert.deepEqual(saved.mcpServers["QA-Assistent"].args, [
+  assert.deepEqual(saved.mcpServers["Qualentis"].args, [
     path.join(target, "src", "server.js"),
   ]);
 });
@@ -72,7 +72,7 @@ test("desinstalação apaga a pasta e só a entrada do servidor", async () => {
   await writeFile(path.join(target, ".env"), "segredo\n");
   await writeFile(
     cursor,
-    JSON.stringify({ mcpServers: { "QA-Assistent": {}, outro: { command: "outro" } } }),
+    JSON.stringify({ mcpServers: { "Qualentis": {}, outro: { command: "outro" } } }),
   );
   await uninstallInstallation({
     target,
@@ -80,6 +80,6 @@ test("desinstalação apaga a pasta e só a entrada do servidor", async () => {
   });
   await assert.rejects(readFile(path.join(target, ".env"), "utf8"));
   const saved = JSON.parse(await readFile(cursor, "utf8"));
-  assert.equal(saved.mcpServers["QA-Assistent"], undefined);
+  assert.equal(saved.mcpServers["Qualentis"], undefined);
   assert.equal(saved.mcpServers.outro.command, "outro");
 });

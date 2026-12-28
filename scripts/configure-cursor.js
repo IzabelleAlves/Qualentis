@@ -1,4 +1,4 @@
-// Registra o servidor QA-Assistent no mcp.json do Cursor, sem gravar credenciais.
+// Registra o servidor Qualentis no mcp.json do Cursor, sem gravar credenciais.
 // Padrão: configuração do usuário, disponível em qualquer janela.
 // --project grava .cursor/mcp.json nesta pasta.
 import path from "node:path";
@@ -23,5 +23,5 @@ const { created } = await writeServer(file, "mcpServers", entry);
 console.log(
   created
     ? `Configuração do Cursor criada sem credenciais: ${file}`
-    : `Configuração QA-Assistent já existe; preservada: ${file}`,
+    : `Configuração Qualentis já existe; preservada: ${file}`,
 );

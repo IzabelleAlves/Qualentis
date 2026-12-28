@@ -6,10 +6,10 @@ import { draftSchema } from "./publication-draft.js";
 import { workflowInstructions } from "./workflow.js";
 import { publishWithConfirmation } from "./publication-confirmation.js";
 
-// Monta o servidor MCP do Assistente de QA e registra as tools de leitura e publicação.
+// Monta o servidor MCP do Qualentis e registra as tools de leitura e publicação.
 export function createMcpServer(getClient, publication) {
   const server = new McpServer(
-    { name: "QA-Assistent", version: "0.1.0" },
+    { name: "Qualentis", version: "0.1.0" },
     { instructions: workflowInstructions },
   );
   const keySchema = z.string().regex(/^[A-Z][A-Z0-9_]*-\d+$/);
@@ -29,7 +29,7 @@ export function createMcpServer(getClient, publication) {
       // JiraClient sanitiza erros HTTP/rede. Não devolver stack ou configuração.
       const message =
         error instanceof z.ZodError
-          ? `Rascunho inválido: ${error.issues.map((issue) => issue.message).join(" ")} Confira campos, limites, IDs únicos e correspondência entre parâmetros dos passos e colunas/linhas do dataset. Cada ID aprovado deve ter seu próprio teste em tests; não transforme casos independentes em steps. O título começa com "Validar" e o nome da funcionalidade; cada Action começa com "O usuário".`
+          ? `Rascunho inválido: ${error.issues.map((issue) => issue.message).join(" ")} Confira campos, limites, IDs únicos e correspondência entre parâmetros dos passos e colunas/linhas do dataset. Cada ID aprovado deve ter seu próprio teste em tests; não transforme casos independentes em steps. O título começa com "Validar", seguido do nome da funcionalidade e do report; cada Action começa com "O usuário".`
           : error instanceof SyntaxError
             ? "Resposta ou configuração em formato inválido."
             : error.message;
@@ -95,7 +95,7 @@ export function createMcpServer(getClient, publication) {
       "prepare_xray_draft",
       {
         description:
-          'Prepare somente os cenários selecionados pelo QA, após esclarecer dúvidas relevantes com as respostas do PO trazidas pelo usuário. Um pedido explícito de reaproveitar Test X na história Y já define destino e ação: use reuse com X e história Y, sem perguntar criar ou usar como base. Complementares necessários devem ser propostos separadamente. Sempre mostre contagens de novos e reaproveitados e lista completa dos reaproveitados com histórias de origem. Exige destination por teste: create, existing (adicionar passos) ou reuse com issueKey (somente vincular, steps vazio e sem dataset novo). Antes de criar, busque testes anteriores e confira candidatos com get_xray_test; reutilize os equivalentes selecionados. O título começa com "Validar" e o nome da funcionalidade. Cada action começa com "O usuário". Na criação, a issue recebe a label AI. Salva versão para confirmação humana; reuse apenas vincula a mesma issue e existing adiciona passos por solicitação explícita. Não escreve no Jira. Nunca escolha destino nem aprove pelo usuário.',
+          'Prepare somente os cenários selecionados pelo QA, após esclarecer dúvidas relevantes com as respostas do PO trazidas pelo usuário. Um pedido explícito de reaproveitar Test X na história Y já define destino e ação: use reuse com X e história Y, sem perguntar criar ou usar como base. Complementares necessários devem ser propostos separadamente. Sempre mostre contagens de novos e reaproveitados e lista completa dos reaproveitados com histórias de origem. Exige destination por teste: create, existing (adicionar passos) ou reuse com issueKey (somente vincular, steps vazio e sem dataset novo). Antes de criar, busque testes anteriores e confira candidatos com get_xray_test; reutilize os equivalentes selecionados. O título começa com "Validar" e o nome da funcionalidade e, nos testes novos, inclui o nome do report ("nos reports" quando forem vários); informe os nomes em reports. Cada action começa com "O usuário". Na criação, a issue recebe a label AI. Salva versão para confirmação humana; reuse apenas vincula a mesma issue e existing adiciona passos por solicitação explícita. Não escreve no Jira. Nunca escolha destino nem aprove pelo usuário.',
         inputSchema: {
           draft: draftSchema,
           approvedTestIds: z

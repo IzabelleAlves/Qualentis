@@ -1,9 +1,25 @@
-// Registra o QA-Assistent no mcp.json do editor, sem gravar credenciais.
+// Registra o Qualentis no mcp.json do editor, sem gravar credenciais.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 
-export const SERVER_NAME = "QA-Assistent";
+export const SERVER_NAME = "Qualentis";
+// Nome usado antes da troca. Serve só para migrar registros já existentes.
+export const LEGACY_SERVER_NAME = "QA-Assistent";
+
+// Passa a entrada do nome antigo para o atual. Se as duas existirem, vale a atual.
+export function migrateLegacyServer(config, field) {
+  const servers = config[field];
+  if (!servers?.[LEGACY_SERVER_NAME]) return { config, migrated: false };
+  const { [LEGACY_SERVER_NAME]: legacy, ...rest } = servers;
+  return {
+    migrated: true,
+    config: {
+      ...config,
+      [field]: { ...rest, [SERVER_NAME]: rest[SERVER_NAME] ?? legacy },
+    },
+  };
+}
 
 export function cursorUserConfigPath(home = os.homedir()) {
   return path.join(home, ".cursor", "mcp.json");
@@ -61,7 +77,7 @@ export function upsertServer(config, field, entry, name = SERVER_NAME) {
   };
 }
 
-// Remove só o QA-Assistent. Os outros servidores do arquivo permanecem.
+// Remove só o Qualentis. Os outros servidores do arquivo permanecem.
 export function removeServer(config, field, name = SERVER_NAME) {
   if (!config[field]?.[name]) return { config, removed: false };
   const servers = { ...config[field] };
@@ -86,9 +102,12 @@ export async function writeServer(
   { replace = false } = {},
 ) {
   await mkdir(path.dirname(file), { recursive: true });
-  const current = await readJson(file);
+  const { config: current, migrated } = migrateLegacyServer(
+    await readJson(file),
+    field,
+  );
   const result = (replace ? upsertServer : addServer)(current, field, entry, name);
-  if (result.created || replace) {
+  if (result.created || replace || migrated) {
     await writeFile(file, JSON.stringify(result.config, null, 2) + "\n");
   }
   return result;
@@ -102,7 +121,7 @@ export async function deleteServer(file, field, name = SERVER_NAME) {
     if (error.code === "ENOENT") return { removed: false };
     throw error;
   }
-  const result = removeServer(current, field, name);
+  const result = removeServer(migrateLegacyServer(current, field).config, field, name);
   if (result.removed) {
     await writeFile(file, JSON.stringify(result.config, null, 2) + "\n");
   }

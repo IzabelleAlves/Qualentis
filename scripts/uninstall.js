@@ -1,4 +1,4 @@
-// Apaga a pasta instalada e a entrada QA-Assistent nos editores.
+// Apaga a pasta instalada e a entrada Qualentis nos editores.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { nodeIsSupported } from "./node-runtime.js";

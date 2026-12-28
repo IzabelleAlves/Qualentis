@@ -23,8 +23,8 @@ function Find-InstalledNode {
 
 if ($Action -eq "uninstall") {
   $answer = [System.Windows.Forms.MessageBox]::Show(
-    "Remover o Assistente de QA desta máquina? A pasta instalada e o .env serão apagados. Os outros servidores do editor permanecem.",
-    "Desinstalar Assistente de QA",
+    "Remover o Qualentis desta máquina? A pasta instalada e o .env serão apagados. Os outros servidores do editor permanecem.",
+    "Desinstalar Qualentis",
     "YesNo",
     "Warning"
   )
@@ -51,5 +51,5 @@ $stderr = $process.StandardError.ReadToEnd()
 $process.WaitForExit()
 $message = if ($process.ExitCode -eq 0) { $stdout.Trim() } else { $stderr.Trim() }
 $icon = if ($process.ExitCode -eq 0) { "Information" } else { "Error" }
-[void][System.Windows.Forms.MessageBox]::Show($message, "Assistente de QA", "OK", $icon)
+[void][System.Windows.Forms.MessageBox]::Show($message, "Qualentis", "OK", $icon)
 exit $process.ExitCode

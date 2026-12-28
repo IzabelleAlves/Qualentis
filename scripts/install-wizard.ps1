@@ -10,7 +10,7 @@ if ($console -ne [IntPtr]::Zero) { [void][Native.ConsoleWindow]::ShowWindow($con
 
 $root = Split-Path -Parent $PSScriptRoot
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Instalar Assistente de QA"
+$form.Text = "Instalar Qualentis"
 $form.ClientSize = New-Object System.Drawing.Size(520, 420)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
@@ -62,9 +62,9 @@ function Add-Field($panel, [string]$label, [int]$top, [bool]$secret = $false) {
   return $box
 }
 
-$welcome = Add-Page "Assistente de QA"
+$welcome = Add-Page "Qualentis"
 $intro = New-Object System.Windows.Forms.Label
-$intro.Text = "Este assistente instala o servidor local e conecta o Cursor ou o VS Code.`r`n`r`nVocê informa o site do Jira e as credenciais. A instalação confere o acesso antes de registrar o editor. Na primeira vez no editor, habilite o servidor QA-Assistent."
+$intro.Text = "Este assistente instala o servidor local e conecta o Cursor ou o VS Code.`r`n`r`nVocê informa o site do Jira e as credenciais. A instalação confere o acesso antes de registrar o editor. Na primeira vez no editor, habilite o servidor Qualentis."
 $intro.Location = New-Object System.Drawing.Point(16, 52)
 $intro.Size = New-Object System.Drawing.Size(480, 120)
 $welcome.Controls.Add($intro)

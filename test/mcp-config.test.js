@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
   addServer,
   cursorUserConfigPath,
+  deleteServer,
   serverDefinition,
   vscodeUserConfigPath,
   writeServer,
@@ -53,7 +54,7 @@ test("definição do VS Code declara stdio e a do Cursor só o comando", () => {
 test("entrada existente é preservada e as outras permanecem", () => {
   const current = {
     mcpServers: {
-      "QA-Assistent": { command: "antigo", args: ["velho.js"] },
+      "Qualentis": { command: "antigo", args: ["velho.js"] },
       outro: { command: "outro" },
     },
   };
@@ -62,8 +63,40 @@ test("entrada existente é preservada e as outras permanecem", () => {
     args: ["novo.js"],
   });
   assert.equal(result.created, false);
-  assert.equal(result.config.mcpServers["QA-Assistent"].command, "antigo");
+  assert.equal(result.config.mcpServers["Qualentis"].command, "antigo");
   assert.equal(result.config.mcpServers.outro.command, "outro");
+});
+
+test("entrada com o nome antigo passa para Qualentis sem duplicar", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "mcp-legacy-"));
+  const file = path.join(dir, "mcp.json");
+  const legacy = {
+    mcpServers: {
+      "QA-Assistent": { command: "antigo", args: ["velho.js"] },
+      outro: { command: "outro" },
+    },
+  };
+  const entry = { command: "node", args: ["novo.js"] };
+
+  await writeFile(file, JSON.stringify(legacy));
+  await writeServer(file, "mcpServers", entry);
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).mcpServers, {
+    outro: { command: "outro" },
+    Qualentis: { command: "antigo", args: ["velho.js"] },
+  });
+
+  await writeFile(file, JSON.stringify(legacy));
+  await writeServer(file, "mcpServers", entry, undefined, { replace: true });
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).mcpServers, {
+    outro: { command: "outro" },
+    Qualentis: entry,
+  });
+
+  await writeFile(file, JSON.stringify(legacy));
+  assert.equal((await deleteServer(file, "mcpServers")).removed, true);
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")).mcpServers, {
+    outro: { command: "outro" },
+  });
 });
 
 test("grava o servidor sem apagar o que já estava no arquivo", async () => {
@@ -82,5 +115,5 @@ test("grava o servidor sem apagar o que já estava no arquivo", async () => {
   assert.equal(again.created, false);
   const saved = JSON.parse(await readFile(file, "utf8"));
   assert.equal(saved.mcpServers.outro.command, "outro");
-  assert.deepEqual(saved.mcpServers["QA-Assistent"].args, ["server.js"]);
+  assert.deepEqual(saved.mcpServers["Qualentis"].args, ["server.js"]);
 });

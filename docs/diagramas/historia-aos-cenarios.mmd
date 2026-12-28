@@ -1,0 +1,15 @@
+flowchart LR
+    A(["Você informa<br/>a história"]) --> B["Reúne critérios<br/>e itens relacionados"]
+    B --> C{"Alguma regra<br/>confusa?"}
+    C -->|"Não"| D["Propõe testes novos<br/>e reaproveitados"]
+    D --> E(["Você revisa<br/>e escolhe"])
+    C -->|"Sim"| F["Lista as dúvidas<br/>para o PO"]
+    F --> G(["Você traz<br/>as respostas"])
+    G --> D
+
+    classDef pessoa fill:#fff3d6,stroke:#b7791f,color:#1a202c,stroke-width:2px
+    classDef produto fill:#dbeafe,stroke:#1d4ed8,color:#1a202c,stroke-width:2px
+    classDef decisao fill:#f3e8ff,stroke:#7e22ce,color:#1a202c,stroke-width:2px
+    class A,E,G pessoa
+    class B,D,F produto
+    class C decisao
